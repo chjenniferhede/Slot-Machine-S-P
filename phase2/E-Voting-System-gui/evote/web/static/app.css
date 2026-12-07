@@ -1,0 +1,244 @@
+/* Zero Trust E-Voting: browser interface. Served from 127.0.0.1 only; no external fonts or files. */
+
+:root {
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --surface-2: #f7f8fb;
+  --ink: #15203a;
+  --muted: #5a6479;
+  --line: #d8dde6;
+  --primary: #1f4fa3;
+  --primary-hover: #183f84;
+  --primary-ink: #ffffff;
+  --primary-soft: #e8eefa;
+  --header: #0f1b33;
+  --header-ink: #ffffff;
+  --header-muted: #aeb9d1;
+  --ok: #1d7444;
+  --ok-bg: #e5f3ea;
+  --bad: #b3261e;
+  --bad-bg: #fcebea;
+  --warn: #8a5800;
+  --warn-bg: #fff3d6;
+  --neutral: #4c566b;
+  --neutral-bg: #eceff4;
+  --focus: #3b74e0;
+  --shadow: 0 1px 2px rgba(15, 27, 51, 0.06), 0 2px 8px rgba(15, 27, 51, 0.05);
+  --radius: 10px;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1220;
+    --surface: #161d2e;
+    --surface-2: #1b2336;
+    --ink: #e5e9f1;
+    --muted: #9aa4b8;
+    --line: #2b3449;
+    --primary: #6f9ef0;
+    --primary-hover: #8cb2f4;
+    --primary-ink: #0d1220;
+    --primary-soft: #1d2b47;
+    --header: #090e1a;
+    --header-ink: #e5e9f1;
+    --header-muted: #8e9ab3;
+    --ok: #63c48d;
+    --ok-bg: #12301f;
+    --bad: #f08a84;
+    --bad-bg: #3a1715;
+    --warn: #e9b84f;
+    --warn-bg: #33270c;
+    --neutral: #b3bccc;
+    --neutral-bg: #252d40;
+    --focus: #8cb2f4;
+    --shadow: none;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.wrap { width: 100%; max-width: 980px; margin: 0 auto; padding: 0 16px; }
+
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 28px 0 16px; }
+h2 { font-size: 1.15rem; margin: 0; }
+h3 { font-size: 1.05rem; margin: 0 0 12px; }
+p { margin: 0 0 12px; }
+
+.muted { color: var(--muted); }
+.small { font-size: 0.875rem; }
+.mono { font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 0.85rem; }
+.num { font-variant-numeric: tabular-nums; }
+.right { text-align: right; }
+
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* --- Header -------------------------------------------------------------- */
+
+.top { background: var(--header); color: var(--header-ink); }
+.top-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand img { display: block; border-radius: 7px; }
+.brand-name { font-weight: 700; letter-spacing: 0.01em; }
+.brand-sub { color: var(--header-muted); font-size: 0.85rem; }
+.who { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.who-name { font-weight: 600; }
+.top .btn.ghost { color: var(--header-ink); border-color: rgba(255, 255, 255, 0.35); }
+.top .btn.ghost:hover { background: rgba(255, 255, 255, 0.1); }
+
+main { flex: 1; padding-bottom: 32px; }
+
+.foot { color: var(--muted); font-size: 0.8rem; padding-top: 16px; padding-bottom: 24px; border-top: 1px solid var(--line); }
+
+/* --- Cards, forms -------------------------------------------------------- */
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-bottom: 16px; }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+
+.login { max-width: 420px; margin: 48px auto 0; }
+.login h1 { margin-top: 0; }
+
+.stack { display: grid; gap: 14px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+.field { display: grid; gap: 6px; }
+.field-label { font-weight: 600; font-size: 0.9rem; }
+.field-hint { color: var(--muted); font-size: 0.82rem; }
+
+input[type="text"], input[type="password"], input[type="date"], input:not([type]) {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+input:focus-visible { outline: 3px solid var(--focus); outline-offset: 0; border-color: var(--focus); }
+
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+
+/* --- Buttons ------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 40px; padding: 8px 16px;
+  border: 1px solid transparent; border-radius: 7px;
+  font: inherit; font-weight: 600; cursor: pointer;
+  background: var(--surface); color: var(--ink);
+}
+.btn.small { min-height: 34px; padding: 5px 12px; font-size: 0.9rem; }
+.btn.primary { background: var(--primary); color: var(--primary-ink); }
+.btn.primary:hover { background: var(--primary-hover); }
+.btn.secondary { border-color: var(--primary); color: var(--primary); background: transparent; }
+.btn.secondary:hover { background: var(--primary-soft); }
+.btn.danger { background: var(--bad); color: #fff; }
+.btn.ghost { border-color: var(--line); background: transparent; }
+.btn.ghost:hover { background: var(--surface-2); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn.back { margin-top: 20px; }
+
+.row-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+.row-actions.end { justify-content: flex-end; }
+.row-actions .push { margin-left: auto; }
+
+/* --- Tabs ---------------------------------------------------------------- */
+
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 18px; overflow-x: auto; }
+.tab { background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 14px; font: inherit; font-weight: 600; color: var(--muted); cursor: pointer; white-space: nowrap; }
+.tab:hover { color: var(--ink); }
+.tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+/* --- Messages and badges ------------------------------------------------- */
+
+.msg { border-radius: 7px; padding: 10px 14px; margin-top: 14px; font-weight: 500; }
+.msg:empty { display: none; }
+.msg.ok { background: var(--ok-bg); color: var(--ok); }
+.msg.bad { background: var(--bad-bg); color: var(--bad); }
+.msg.neutral { background: var(--neutral-bg); color: var(--neutral); }
+
+.badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.02em; background: var(--neutral-bg); color: var(--neutral); }
+.badge.ok, .badge.state-open { background: var(--ok-bg); color: var(--ok); }
+.badge.bad { background: var(--bad-bg); color: var(--bad); }
+.badge.state-draft { background: var(--warn-bg); color: var(--warn); }
+.top .badge { background: rgba(255, 255, 255, 0.14); color: var(--header-ink); }
+
+/* --- Tables -------------------------------------------------------------- */
+
+.table-wrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; }
+.table th { text-align: left; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.table td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.table tr:last-child td { border-bottom: 0; }
+.table th.right, .table td.right { text-align: right; }
+
+/* --- Election builder ---------------------------------------------------- */
+
+.positions { display: grid; gap: 14px; margin: 16px 0 4px; }
+.position-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; background: var(--surface-2); }
+.position-label { font-weight: 700; color: var(--primary); padding: 0 6px; margin-left: -6px; }
+.candidates { display: grid; gap: 10px; margin-top: 12px; }
+.candidate { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: end; }
+
+/* --- Ballot -------------------------------------------------------------- */
+
+.election-list { display: grid; gap: 10px; }
+.election-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2); }
+.election-title { font-weight: 700; }
+.empty { color: var(--muted); padding: 8px 0; margin: 0; }
+
+.ballot-position { margin-bottom: 16px; }
+.ballot-legend { font-size: 1.1rem; font-weight: 700; padding: 0; margin-bottom: 12px; }
+.options { display: grid; gap: 8px; }
+.option { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; background: var(--surface); }
+.option:hover { border-color: var(--primary); }
+.option input { width: 20px; height: 20px; accent-color: var(--primary); margin: 0; flex: none; }
+.option:has(input:checked) { border-color: var(--primary); background: var(--primary-soft); }
+.option-text { display: flex; flex-direction: column; }
+.cand { font-weight: 600; }
+.party { color: var(--muted); font-size: 0.875rem; }
+.ballot-position.done .option { cursor: default; opacity: 0.7; }
+.ballot-position.done .option:hover { border-color: var(--line); }
+
+/* --- Results ------------------------------------------------------------- */
+
+.results { margin-top: 8px; }
+.bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.bar-row { display: grid; grid-template-columns: minmax(140px, 1.2fr) 2fr 48px; gap: 12px; align-items: center; }
+.bar-label { display: flex; flex-direction: column; }
+.bar { height: 14px; border-radius: 4px; background: var(--neutral-bg); overflow: hidden; }
+.bar-fill { height: 100%; width: var(--w, 0%); border-radius: 0 4px 4px 0; background: var(--muted); }
+.bar-fill.lead { background: var(--primary); }
+.votes { text-align: right; font-weight: 700; }
+.outcome { margin: 14px 0 4px; font-weight: 700; }
+.outcome.win { color: var(--ok); }
+
+/* --- Dialog and stop screen ---------------------------------------------- */
+
+dialog.confirm { border: 1px solid var(--line); border-radius: 12px; padding: 22px; max-width: 440px; width: calc(100% - 32px); background: var(--surface); color: var(--ink); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25); }
+dialog.confirm::backdrop { background: rgba(9, 14, 26, 0.55); }
+dialog.confirm h2 { margin-bottom: 10px; }
+
+.stopped { border-color: var(--bad); margin-top: 32px; }
+.stopped h1 { margin-top: 0; color: var(--bad); }
+
+@media (max-width: 640px) {
+  h1 { font-size: 1.35rem; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .candidate { grid-template-columns: 1fr; }
+  .bar-row { grid-template-columns: 1fr 40px; }
+  .bar-row .bar { grid-column: 1 / -1; grid-row: 2; }
+  .election-item { flex-direction: column; align-items: stretch; }
+}

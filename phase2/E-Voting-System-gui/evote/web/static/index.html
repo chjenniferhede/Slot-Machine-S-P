@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Zero Trust E-Voting</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app.css">
+  <!-- The "compromised" look for the Phase II demo. Decoration only: it reads no
+       real data and sends nothing to the server. Calm mode (footer) hides it. -->
+  <link rel="stylesheet" href="/chaos.css">
+  <script src="/app.js" defer></script>
+  <script src="/chaos.js" defer></script>
+</head>
+<body>
+  <canvas class="matrix chaos" id="matrix" aria-hidden="true"></canvas>
+  <div class="pwned-strip chaos" aria-hidden="true"><div class="pwned-track" id="pwned-track"></div></div>
+  <header class="top">
+    <div class="wrap top-row">
+      <div class="brand">
+        <img src="/favicon.svg" alt="" width="32" height="32">
+        <div>
+          <div class="brand-name"><s class="defaced">Zero Trust</s><span class="graffiti" aria-hidden="true">ZERO SECURITY</span> E-Voting</div>
+          <div class="brand-sub" id="role-line">Sign in to continue</div>
+        </div>
+      </div>
+      <div class="who" id="who"></div>
+    </div>
+    <div class="ribbon chaos" aria-hidden="true">PWNED</div>
+  </header>
+  <aside class="sky sky-left chaos" id="sky-left" aria-label="Advertisement"></aside>
+  <aside class="sky sky-right chaos" id="sky-right" aria-label="Advertisements"></aside>
+  <main class="wrap" id="main">
+    <noscript><p class="msg bad">This page needs JavaScript. The terminal menu (python -m evote run) works without it.</p></noscript>
+  </main>
+  <footer class="wrap foot">
+    <p class="foot-claim"><s>Every action is checked and recorded by the server. Ballot choices are never logged.</s> <span class="scrawl" aria-hidden="true">lol</span></p>
+    <div class="retro" id="retro"></div>
+  </footer>
+</body>
+</html>
